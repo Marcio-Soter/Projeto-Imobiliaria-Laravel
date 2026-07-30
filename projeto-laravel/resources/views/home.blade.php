@@ -28,25 +28,100 @@
 
 
 
-        <div class="bg-white rounded-2xl shadow-2xl mt-10 p-6 w-full max-w-5xl">
+            <form
+        action="{{ route('home') }}"
+        method="GET"
+        class="bg-white rounded-2xl shadow-2xl mt-10 p-6 w-full max-w-7xl">
 
 
-            <div class="grid md:grid-cols-4 gap-4">
+            <div class="grid md:grid-cols-5 gap-4">
 
 
-                <select class="border rounded-lg p-3">
-                    <option>Cidade</option>
-                </select>
+                        <select
+            name="cidade"
+            class="border rounded-lg p-3">
+
+            <option value="">Todas as cidades</option>
+
+            <option value="Feira de Santana"
+                {{ request('cidade') == 'Feira de Santana' ? 'selected' : '' }}>
+                Feira de Santana
+            </option>
+
+            <option value="Salvador"
+                {{ request('cidade') == 'Salvador' ? 'selected' : '' }}>
+                Salvador
+            </option>
+
+            <option value="Serrinha"
+                {{ request('cidade') == 'Serrinha' ? 'selected' : '' }}>
+                Serrinha
+            </option>
+
+        </select>
 
 
-                <select class="border rounded-lg p-3">
-                    <option>Tipo</option>
-                </select>
+                <select
+                name="tipo"
+                class="border rounded-lg p-3">
+
+                <option value="">Tipo de imóvel (Casa, Apt, etc)</option>
+
+                <option value="Casa"
+                    {{ request('tipo') == 'Casa' ? 'selected' : '' }}>
+                    Casa
+                </option>
+
+                <option value="Apartamento"
+                    {{ request('tipo') == 'Apartamento' ? 'selected' : '' }}>
+                    Apartamento
+                </option>
+
+                <option value="Terreno"
+                    {{ request('tipo') == 'Terreno' ? 'selected' : '' }}>
+                    Terreno
+                </option>
+
+            </select>
 
 
-                <select class="border rounded-lg p-3">
-                    <option>Preço</option>
-                </select>
+               <select
+                name="finalidade"
+                class="border rounded-lg p-3">
+
+                <option value="">Comprar ou Alugar</option>
+
+                <option value="Venda"
+                    {{ request('finalidade') == 'Venda' ? 'selected' : '' }}>
+                    Venda
+                </option>
+
+                <option value="Aluguel"
+                    {{ request('finalidade') == 'Aluguel' ? 'selected' : '' }}>
+                    Aluguel
+                </option>
+
+            </select>
+
+
+
+            <select
+                name="condominio"
+                class="border rounded-lg p-3">
+
+                <option value="">Condomínio?</option>
+
+                <option value="1"
+                    {{ request('condominio') == '1' ? 'selected' : '' }}>
+                    Em condomínio
+                </option>
+
+                <option value="0"
+                    {{ request('condominio') == '0' ? 'selected' : '' }}>
+                    Fora de condomínio
+                </option>
+
+            </select>
 
 
                 <button
@@ -60,7 +135,7 @@
             </div>
 
 
-        </div>
+        </form>
 
 
     </div>
@@ -69,10 +144,52 @@
 </section>
 
 
+    @if(
+        $casas->count() == 0 &&
+        $casasCondominio->count() == 0 &&
+        $apartamentos->count() == 0 &&
+        $terrenos->count() == 0
+    )
 
+    <section class="py-20 bg-gray-100">
 
+        <div class="max-w-4xl mx-auto text-center px-6">
+
+            <div class="bg-white rounded-xl shadow p-10">
+
+                <div class="text-5xl mb-4">
+                    🔎
+                </div>
+
+                <h2 class="text-3xl font-bold mb-4">
+                    Nenhum imóvel encontrado
+                </h2>
+
+                <p class="text-gray-600 text-lg">
+                    Nenhum imóvel encontrado com os filtros selecionados.
+                    <br>
+                    Tente alterar a cidade, tipo ou finalidade da busca.
+                </p>
+
+                <a href="{{ route('home') }}"
+                class="inline-block mt-6 bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+
+                    Ver todos os imóveis
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    @endif
 
 <!-- CASAS -->
+
+@if($casas->count() > 0)
+
 <section class="py-20 bg-gray-100">
 
 
@@ -103,13 +220,14 @@
 
 </section>
 
-
-
-
+@endif
 
 
 
 <!-- CASAS EM CONDOMÍNIO -->
+
+@if($casasCondominio->count() > 0)
+
 <section class="py-20 bg-white">
 
 
@@ -140,12 +258,9 @@
 
 </section>
 
+@endif
 
-
-
-
-
-
+@if($apartamentos->count() > 0)
 
 <!-- APARTAMENTOS -->
 <section class="py-20 bg-gray-100">
@@ -178,14 +293,12 @@
 
 </section>
 
-
-
-
-
-
-
+@endif
 
 <!-- TERRENOS -->
+
+@if ($terrenos->count() > 0)
+
 <section class="py-20 bg-white">
 
 
@@ -216,6 +329,6 @@
 
 </section>
 
-
+@endif
 
 @endsection

@@ -35,9 +35,16 @@
     <div class="max-w-6xl mx-auto mt-4 px-4">
 
         @if(session('erro'))
-            <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
-                {{ session('erro') }}
-            </div>
+
+        <div id="mensagemErro" 
+         class="fixed top-5 left-1/2 -translate-x-1/2 z-[60]
+                    bg-red-100 border border-red-400 text-red-700
+                    px-6 py-3 rounded-lg shadow-lg">
+
+            {{ session('erro') }}
+
+        </div>
+
         @endif
 
         @if(session('success'))
@@ -168,7 +175,34 @@
 
         });
 
-    </script>
+        //Aviso de erro:
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const mensagem = document.getElementById('mensagemErro');
+
+            if (mensagem) {
+
+                setTimeout(function () {
+
+                    mensagem.classList.add(
+                        'opacity-0',
+                        'transition-opacity',
+                        'duration-700'
+                    );
+
+                    setTimeout(function () {
+                        mensagem.remove();
+                    }, 700);
+
+                }, 4000);
+
+            }
+
+        });
+
+        </script>
+    
 
 </body>
 </html>

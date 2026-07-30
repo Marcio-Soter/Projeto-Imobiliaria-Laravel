@@ -30,6 +30,16 @@
                 Contato
             </a>
 
+
+            @if(session('usuario_tipo') === 'admin')
+
+                <a href="{{ route('dashboard') }}"
+                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg">
+                    Dashboard
+                </a>
+
+            @endif
+
         </nav>
 
         <!-- Área do usuário -->

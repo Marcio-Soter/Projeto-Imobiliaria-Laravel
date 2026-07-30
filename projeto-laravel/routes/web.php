@@ -30,16 +30,16 @@ Route::middleware([VerifyAuthentication::class])->group(function() {
 
     Route::delete('/usuarios/{id}', [UserController::class, 'destroy'])
         ->name('usuarios.destroy'); 
-    
+
+
+
+    //Administrador:
+    Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
+
+    Route::resource('imoveis', ImovelController::class);
 });
 
 
-
-
-Route::get('/dashboard', [AdminController::class, 'index'])
-    ->name('dashboard');
-
-Route::resource('imoveis', ImovelController::class);
 
     
 //Rotas públicas:
