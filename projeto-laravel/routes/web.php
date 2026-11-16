@@ -60,3 +60,12 @@ Route::post('/logout', [LoginController::class, 'logout'])
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+
+
+
+// Menu da pagina principal, falta criar essas paginas:     
+Route::view('/sobre', 'sobre')
+    ->name('sobre');
+
+Route::view('/contato', 'contato')
+    ->name('contato');

@@ -10,23 +10,23 @@
         <!-- Menu -->
         <nav class="hidden md:flex items-center gap-10 text-white font-medium">
 
-            <a href="#" class="hover:text-yellow-400 transition">
+            <a href="{{ route('home', ['finalidade' => 'Venda']) }}#resultados" class="hover:text-yellow-400 transition">
                 Comprar
             </a>
 
-            <a href="#" class="hover:text-yellow-400 transition">
+            <a href="{{ route('home', ['finalidade' => 'Aluguel' ]) }}#resultados" class="hover:text-yellow-400 transition">
                 Alugar
             </a>
 
-            <a href="#" class="hover:text-yellow-400 transition">
+            <a href="{{ route('home')}}#resultados" class="hover:text-yellow-400 transition">
                 Imóveis
             </a>
 
-            <a href="#" class="hover:text-yellow-400 transition">
+            <a href="{{ route('sobre') }}" class="hover:text-yellow-400 transition">
                 Sobre
             </a>
 
-            <a href="#" class="hover:text-yellow-400 transition">
+            <a href="{{ route('contato') }}" class="hover:text-yellow-400 transition">
                 Contato
             </a>
 
