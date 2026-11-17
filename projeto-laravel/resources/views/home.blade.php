@@ -29,7 +29,7 @@
 
 
             <form
-        action="{{ route('home') }}"
+        action="{{ route('home') }}#resultados"
         method="GET"
         class="bg-white rounded-2xl shadow-2xl mt-10 p-6 w-full max-w-7xl">
 
@@ -143,6 +143,7 @@
 
 </section>
 
+    <div id="resultados"></div>
 
     @if(
         $casas->count() == 0 &&

@@ -8,7 +8,7 @@
 
     <nav class="mt-6">
 
-        <a href="#" class="block px-6 py-4 hover:bg-slate-800">
+        <a href="{{ route('dashboard') }}" class="block px-6 py-4 hover:bg-slate-800">
             🏠 Dashboard
         </a>
 
@@ -32,7 +32,7 @@
             💬 Mensagens
         </a>
 
-        <a href="#" class="block px-6 py-4 hover:bg-slate-800">
+        <a href="{{ route('usuarios.index') }}" class="block px-6 py-4 hover:bg-slate-800">
             👥 Usuários
         </a>
 

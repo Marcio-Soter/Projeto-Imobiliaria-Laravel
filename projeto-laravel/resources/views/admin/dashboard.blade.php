@@ -11,7 +11,7 @@
         </div>
 
         <div class="text-4xl font-bold mt-2">
-            120
+            <div class="text-4xl font-bold mt-2">{{ $totalImoveis }}</div>
         </div>
 
     </div>
@@ -47,7 +47,7 @@
         </div>
 
         <div class="text-4xl font-bold mt-2">
-            10
+           <div class="text-4xl font-bold mt-2">{{ $totalUsuarios }}</div>
         </div>
 
     </div>
@@ -78,16 +78,22 @@
         </thead>
 
         <tbody>
-
+            @forelse($ultimosImoveis as $imovel)
             <tr>
-
-                <td class="p-4">Casa Moderna</td>
-                <td class="p-4">Feira de Santana</td>
-                <td class="p-4">R$ 450.000</td>
-                <td class="p-4 text-green-600">Publicado</td>
-
+                <td class="p-4">{{$imovel->titulo}}</td>
+                <td class="p-4">{{$imovel->cidade}}</td>
+                <td class="p-4">R$ {{ number_format($imovel->valor, 2, ',', '.') }}</td>
+                <td class="p-4 {{ $imovel->ativo ? 'text-green-600' : 'text-gray-500' }}">
+                {{ $imovel->ativo ? 'Publicado' : 'Inativo' }}
+                </td>
             </tr>
-
+        @empty
+            <tr>
+                <td colspan="4" class="p-4 text-center text-gray-500">
+                    Nenhum imóvel cadastrado.
+                </td>
+            </tr>
+            @endforelse
         </tbody>
 
     </table>

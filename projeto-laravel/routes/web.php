@@ -37,6 +37,9 @@ Route::middleware([VerifyAuthentication::class])->group(function() {
     Route::get('/dashboard', [AdminController::class, 'index'])->name('dashboard');
 
     Route::resource('imoveis', ImovelController::class);
+
+    Route::patch('/imoveis/{id}/ativo', [ImovelController::class, 'toggleAtivo'])
+        ->name('imoveis.toggle');
 });
 
 

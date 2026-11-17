@@ -42,12 +42,22 @@ class ImovelController extends Controller
             'fotos.*' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:5120',
         ]);
 
-            // Imovel::create([
+        
+
+            $slug = Str::slug($request->titulo);
+            $original = $slug;
+            $i = 2;
+
+            while (Imovel::where('slug', $slug)->exists()) {
+                $slug = $original . '-' . $i++;
+            }
+
+
             $imovel = Imovel::create([
 
             'titulo' => $request->titulo,
 
-            'slug' => Str::slug($request->titulo),
+            'slug' => $slug,
 
             'tipo' => $request->tipo,
 
@@ -129,53 +139,56 @@ class ImovelController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+   public function update(Request $request, string $id)
     {
-
-        // dd($request->all());
         $imovel = Imovel::findOrFail($id);
 
-        $valor = str_replace('.', '', $request->valor);
-
-        $valor = str_replace(',', '.', $valor);
-
-
-        $imovel->update([
-
-        
-            'titulo' => $request->titulo,
-
-            'tipo' => $request->tipo,
-
-            'finalidade' => $request->finalidade,
-
-            'condominio' => $request->condominio,
-
-            'nome_condominio' => $request->nome_condominio,
-
-            'valor' => str_replace(',', '.', str_replace('.', '', $request->valor)),
-
-            'cidade' => $request->cidade,
-
-            'bairro' => $request->bairro,
-
-            'quartos' => $request->quartos ?? 0,
-
-            'banheiros' => $request->banheiros ?? 0,
-
-            'descricao' => $request->descricao,
-
+        $request->validate([
+            'titulo' => 'required|max:255',
+            'tipo' => 'required',
+            'finalidade' => 'required',
+            'valor' => 'required',
+            'cidade' => 'required|max:100',
+            'bairro' => 'required|max:100',
         ]);
 
+        $imovel->update([
+            'titulo' => $request->titulo,
+            'tipo' => $request->tipo,
+            'finalidade' => $request->finalidade,
+            'condominio' => $request->input('condominio', $imovel->condominio),
+            'nome_condominio' => $request->nome_condominio,
+            'valor' => str_replace(',', '.', str_replace('.', '', $request->valor)),
+            'cidade' => $request->cidade,
+            'bairro' => $request->bairro,
+            'endereco' => $request->input('endereco', $imovel->endereco),
+            'quartos' => $request->input('quartos', $imovel->quartos) ?? 0,
+            'suites' => $request->input('suites', $imovel->suites) ?? 0,
+            'banheiros' => $request->input('banheiros', $imovel->banheiros) ?? 0,
+            'garagens' => $request->input('garagens', $imovel->garagens) ?? 0,
+            'area_total' => $request->input('area_total', $imovel->area_total),
+            'area_construida' => $request->input('area_construida', $imovel->area_construida),
+            'descricao' => $request->descricao,
+        ]);
 
         return redirect()
             ->route('imoveis.index')
             ->with('success', 'Imóvel atualizado com sucesso!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
+    public function toggleAtivo(string $id)
+    {
+        $imovel = Imovel::findOrFail($id);
+
+        $imovel->update(['ativo' => !$imovel->ativo]);
+
+        return back()->with(
+            'success',
+            $imovel->ativo ? 'Imóvel ativado.' : 'Imóvel desativado.'
+        );
+    }
+
+
     public function destroy(string $id)
     {
         $imovel = Imovel::findOrFail($id);
