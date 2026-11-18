@@ -65,6 +65,8 @@
 
     @include('modal-galeria')
 
+    @include('chat-widget')
+
     <script>
 
         function abrirModal() {
