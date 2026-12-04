@@ -61,6 +61,10 @@
         @yield('content')
     </main>
 
+
+    @include('footer')
+
+
     {{-- Modal de Login --}}
     @include('modal-login')
 

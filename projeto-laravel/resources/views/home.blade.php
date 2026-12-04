@@ -2,6 +2,18 @@
 
 @section('content')
 
+@section('content')
+
+{{-- Fundo fixo (aparece por trás das seções abaixo do hero) --}}
+<div class="fixed inset-0 -z-10 bg-gray-900">
+    <img
+        src="{{ asset('images/feira-de-santana.jpg') }}"
+        alt=""
+        class="w-full h-full object-cover">
+    <div class="absolute inset-0 bg-black/60"></div>
+</div>
+
+<!-- HERO -->
 
 <!-- HERO -->
 <section class="relative h-screen">
@@ -152,7 +164,7 @@
         $terrenos->count() == 0
     )
 
-    <section class="py-20 bg-gray-100">
+    <section class="py-20 ">
 
         <div class="max-w-4xl mx-auto text-center px-6">
 
@@ -191,13 +203,13 @@
 
 @if($casas->count() > 0)
 
-<section class="py-20 bg-gray-100">
+<section class="py-20 ">
 
 
     <div class="max-w-7xl mx-auto px-6">
 
 
-        <h2 class="text-4xl font-bold text-center mb-12">
+        <h2 class="text-4xl font-bold text-center text-white mb-12">
             Casas
         </h2>
 
@@ -229,13 +241,13 @@
 
 @if($casasCondominio->count() > 0)
 
-<section class="py-20 bg-white">
+<section class="py-20 ">
 
 
     <div class="max-w-7xl mx-auto px-6">
 
 
-        <h2 class="text-4xl font-bold text-center mb-12">
+        <h2 class="text-4xl font-bold text-center text-white mb-12">
             Casas em Condomínio
         </h2>
 
@@ -264,13 +276,13 @@
 @if($apartamentos->count() > 0)
 
 <!-- APARTAMENTOS -->
-<section class="py-20 bg-gray-100">
+<section class="py-20 ">
 
 
     <div class="max-w-7xl mx-auto px-6">
 
 
-        <h2 class="text-4xl font-bold text-center mb-12">
+        <h2 class="text-4xl font-bold text-center text-white mb-12">
             Apartamentos
         </h2>
 
@@ -300,13 +312,13 @@
 
 @if ($terrenos->count() > 0)
 
-<section class="py-20 bg-white">
+<section class="py-20 ">
 
 
     <div class="max-w-7xl mx-auto px-6">
 
 
-        <h2 class="text-4xl font-bold text-center mb-12">
+        <h2 class="text-4xl font-bold text-center text-white mb-12">
             Terrenos
         </h2>
 
